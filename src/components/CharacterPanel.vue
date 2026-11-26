@@ -84,7 +84,13 @@ async function connect() {
 
         <input v-model="runName" type="text" placeholder="Назва забігу (необов'язково)" class="input input-sm w-full" />
         <button class="btn btn-primary btn-sm" :disabled="game.busy" @click="startRun">Новий забіг</button>
-        <button v-if="game.state" class="btn btn-outline btn-sm" :disabled="game.busy" @click="changeCharacter">
+        <!-- вибір того самого персонажа скидає гаманець, тому кнопка неактивна -->
+        <button
+          v-if="game.state"
+          class="btn btn-outline btn-sm"
+          :disabled="game.busy || selectedId === game.state.character.id"
+          @click="changeCharacter"
+        >
           Змінити персонажа в поточному забігу
         </button>
       </div>
