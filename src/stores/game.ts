@@ -33,8 +33,12 @@ export const useGameStore = defineStore('game', () => {
     try {
       state.value = await greedService.getState()
       remember(state.value)
-    } catch {
+    } catch (e: any) {
       state.value = null
+      // сесії вже немає на сервері — більше не вважаємо її активною
+      if (e.response && e.response.status === 404) {
+        sessions.setActive('')
+      }
     }
   }
 
