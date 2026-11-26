@@ -1,10 +1,21 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useGameStore } from '@/stores/game'
 
 const game = useGameStore()
 
 const selectedId = ref('isaac')
+
+// коли відкрили забіг — підсвічуємо його персонажа
+watch(
+  () => game.state?.character.id,
+  (id) => {
+    if (id) {
+      selectedId.value = id
+    }
+  },
+  { immediate: true },
+)
 const runName = ref('')
 const connectId = ref('')
 const connectError = ref('')
