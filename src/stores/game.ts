@@ -67,6 +67,14 @@ export const useGameStore = defineStore('game', () => {
     return true
   }
 
+  // прибрати забіг зі списку; якщо він відкритий — закрити його
+  function forgetSession(id: string) {
+    if (sessions.activeSessionId === id) {
+      state.value = null
+    }
+    sessions.remove(id)
+  }
+
   async function selectCharacter(characterId: string) {
     busy.value = true
     try {
@@ -139,6 +147,7 @@ export const useGameStore = defineStore('game', () => {
     loadState,
     newSession,
     connect,
+    forgetSession,
     selectCharacter,
     donate,
     bomb,

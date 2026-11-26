@@ -25,7 +25,7 @@ function open(id: string) {
               <span class="font-semibold block">{{ s.name }}</span>
               <span class="text-xs opacity-70">{{ s.character }} · {{ s.id }}</span>
             </button>
-            <button class="btn btn-ghost btn-xs" title="Прибрати зі списку" @click="sessions.remove(s.id)">✕</button>
+            <button class="btn btn-ghost btn-xs" title="Прибрати зі списку" @click="game.forgetSession(s.id)">✕</button>
           </div>
         </li>
       </ul>
