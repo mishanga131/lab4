@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: dark --default;
+}
+
+/* струшування автомата при клині */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-10px) rotate(-2deg); }
+  40%, 80% { transform: translateX(10px) rotate(2deg); }
+}
+
+.shake {
+  animation: shake 0.5s;
+}
