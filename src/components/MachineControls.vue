@@ -28,6 +28,10 @@ const game = useGameStore()
         <span>🔒 Автомат заклинило! Підірвіть його бомбою або скиньте спробу.</span>
       </div>
 
+      <div v-else-if="game.state.wallet === 0" role="alert" class="alert alert-warning">
+        <span>🪙 Монети закінчились. Скиньте спробу, щоб почати знову.</span>
+      </div>
+
       <div class="flex flex-wrap gap-2 justify-center">
         <button
           class="btn btn-warning"
