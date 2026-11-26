@@ -8,10 +8,10 @@ const selectedId = ref('isaac')
 
 // коли відкрили забіг — підсвічуємо його персонажа
 watch(
-  () => game.state?.character.id,
-  (id) => {
-    if (id) {
-      selectedId.value = id
+  () => game.state,
+  (state) => {
+    if (state) {
+      selectedId.value = state.character.id
     }
   },
   { immediate: true },
