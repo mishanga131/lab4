@@ -26,7 +26,11 @@ export const useGameStore = defineStore('game', () => {
   }
 
   async function loadCharacters() {
-    characters.value = await greedService.getCharacters()
+    try {
+      characters.value = await greedService.getCharacters()
+    } catch {
+      // помилку вже показав інтерцептор
+    }
   }
 
   async function loadState() {
@@ -50,6 +54,8 @@ export const useGameStore = defineStore('game', () => {
       state.value = s
       remember(s)
       toast.show('info', 'Новий забіг: ' + s.session_id)
+    } catch {
+      // помилку вже показав інтерцептор
     } finally {
       busy.value = false
     }
@@ -80,6 +86,8 @@ export const useGameStore = defineStore('game', () => {
     try {
       state.value = await greedService.selectCharacter(characterId)
       remember(state.value)
+    } catch {
+      // помилку вже показав інтерцептор
     } finally {
       busy.value = false
     }
@@ -133,6 +141,8 @@ export const useGameStore = defineStore('game', () => {
     try {
       state.value = await greedService.reset(resetMachine)
       toast.show('info', resetMachine ? 'Автомат і спробу скинуто' : 'Спробу скинуто')
+    } catch {
+      // помилку вже показав інтерцептор
     } finally {
       busy.value = false
     }
