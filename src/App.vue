@@ -39,7 +39,7 @@ onMounted(async () => {
           <GreedMachine>
             <!-- кожна цифра — окремий барабан, прокрутка через DaisyUI countdown -->
             <span v-for="(d, i) in digits" :key="i" class="countdown">
-              <span :style="{ '--value': d }" aria-live="polite">{{ d }}</span>
+              <span :style="{ '--value': d, '--digits': 1 }" aria-live="polite">{{ d }}</span>
             </span>
           </GreedMachine>
         </div>
